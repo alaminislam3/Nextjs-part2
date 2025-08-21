@@ -1,27 +1,18 @@
 import Link from 'next/link'
 import React from 'react'
 
-export default function blogpage() {
-    const blogs=[
-        {
-            id : 1,
-            title : "This title 1"
-        },
-        {
-            id : 2,
-            title : "This title 2"
-        },
-        {
-            id : 3,
-            title : "This title 3"
-        }
-    ]
+export default async function blogpage() {
+    const data = await fetch('https://api.vercel.app/blog')
+    const posts = await data.json()
+
   return (
     <div>
         {
-            blogs.map(blog=> 
+            posts.map(blog=> 
                 <div key={blog.id} className='border'>
                     <h4>{blog.title}</h4>
+                     <p>{blog.author}</p>
+                     <p>{blog.date}</p>
                     <Link href={`blog/${blog.id}`}>Details</Link>
                 </div>
             )
